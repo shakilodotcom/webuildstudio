@@ -1445,7 +1445,7 @@ fbq('track', 'PageView');
         '<input id="wbs-a" type="range" min="0" max="50" step="5" value="10"><small id="wbs-a-h"></small></div>'+
       '</div><div class="wbs-calc-out">'+
         '<span>Extra revenue per month</span><strong id="wbs-o-m"></strong><em id="wbs-o-y"></em>'+
-        '<button type="button" class="wbs-go">Get my free audit</button>'+
+        '<button type="button" class="wbs-go" data-cal-link="shakilo/websites" data-cal-namespace="websites">Book a call</button>'+
       '</div></div>'+
       '<p class="wbs-calc-note">An estimate from the numbers you enter, not a guarantee.</p>'+
     '</div>';
@@ -1466,7 +1466,8 @@ fbq('track', 'PageView');
     var fmt=function(){var d=vi.value.replace(/[^0-9]/g,"");vi.value=d?Number(d).toLocaleString("en-US"):"";};fmt();
     vi.addEventListener("input",fmt);
     s.addEventListener("input",calc);
-    s.querySelector(".wbs-go").addEventListener("click",function(){var f=document.getElementById("cta");if(f)f.scrollIntoView({behavior:"smooth",block:"start"});});
+        var ref=document.querySelector('a[data-cal-link][data-cal-config]');
+    if(ref)s.querySelector('.wbs-go').setAttribute('data-cal-config',ref.getAttribute('data-cal-config'));
     calc();return s;
   }
   function place(){
