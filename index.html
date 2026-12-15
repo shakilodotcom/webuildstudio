@@ -1535,7 +1535,7 @@ fbq('track', 'PageView');
 })();
 </script>
 <script>
-/* Client logos in the "Trusted by" ticker link to each client's store (overlay link, opens in a new tab) */
+/* Client logos in the "Trusted by" ticker link to each client's store (overlay link, same tab) */
 (function(){
   var MAP={
     "hPAjYEsJcSCjxUZl9xehXM15k":["https://elementsofcho.com/","Elements of Cho"],
@@ -1549,7 +1549,7 @@ fbq('track', 'PageView');
       var d=m&&MAP[m[1]];if(!d)return;
       var box=img.parentElement&&img.parentElement.parentElement;if(!box||box.querySelector(":scope > a.wbs-logo-link"))return;
       if(getComputedStyle(box).position==="static")box.style.position="relative";
-      var a=document.createElement("a");a.className="wbs-logo-link";a.href=d[0];a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label",d[1]+" (opens in a new tab)");
+      var a=document.createElement("a");a.className="wbs-logo-link";a.href=d[0];a.setAttribute("aria-label",d[1]);
       box.appendChild(a);
     });
   }
